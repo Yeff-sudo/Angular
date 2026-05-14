@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabla de Países</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Matriz de Países</h1>
+      <div class="search-container">
+        <input type="text" class="search-box" placeholder="Buscar país...">
+        <button class="search-btn">Buscar</button>
+      </div>
+    </div>
+    
+    <div class="table-container">
+      <table id="tablaPaises">
+        <thead>
+          <tr>
+            <th>Fila</th>
+            <th>Columna 1</th>
+            <th>Columna 2</th>
+            <th>Columna 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>1</th>
+            <td>México</td>
+            <td>Argentina</td>
+            <td>Colombia</td>
+          </tr>
+          <tr>
+            <th>2</th>
+            <td>Chile</td>
+            <td>Perú</td>
+            <td>Uruguay</td>
+          </tr>
+          <tr>
+            <th>3</th>
+            <td>España</td>
+            <td>Italia</td>
+            <td>Francia</td>
+          </tr>
+          <tr>
+            <th>4</th>
+            <td>Alemania</td>
+            <td>Suecia</td>
+            <td>Noruega</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="footer">
+      <p>Total de países: <span id="totalPaises">12</span></p>
+      <div class="pagination">
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelector('.search-box').addEventListener('input', function(e) {
+      const searchTerm = e.target.value.toLowerCase();
+      const rows = document.querySelectorAll('#tablaPaises tbody tr');
+      
+      rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        let found = false;
+        
+        cells.forEach(cell => {
+          if (cell.textContent.toLowerCase().includes(searchTerm)) {
+            found = true;
+          }
+        });
+        
+        row.style.display = found ? '' : 'none';
+      });
+    });
+    
+
+    document.querySelectorAll('.page-btn').forEach(btn => {
+      btn.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-2px)';
+      });
+      
+      btn.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+      });
+    });
+  </script>
+</body>
+</html>
+
+
+<router-outlet />
